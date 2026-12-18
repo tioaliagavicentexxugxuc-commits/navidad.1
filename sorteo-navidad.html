@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo secreto navideño 🎄</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #fff;
+    background-color: #050d24;
+    background-image:
+      linear-gradient(rgba(5, 13, 36, .22), rgba(5, 13, 36, .22)),
+      url("WhatsApp Image 2026-12-17 at 20.09.28.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 24px 16px 40px;
+    overflow-x: hidden;
+  }
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .snow span {
+    position: absolute; top: -20px; color: #fff; opacity: .8;
+    animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  .moon {
+    position: fixed; top: 6%; right: 8%; width: 90px; height: 90px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffbe6, #f5e6a8 70%, #d9c77a);
+    box-shadow: 0 0 60px 20px rgba(255,248,200,.35); z-index: 0; pointer-events: none;
+    display: none;
+  }
+  .stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .stars i {
+    position: absolute; width: 3px; height: 3px; background: #fff; border-radius: 50%;
+    animation: brilla 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes brilla { from { opacity: .2; } to { opacity: 1; } }
+  .santa {
+    position: fixed; top: 14%; left: 0; z-index: 0; pointer-events: none;
+    width: 400px; max-width: 70vw;
+    animation: vuela 18s linear infinite, bob 3s ease-in-out infinite alternate;
+    display: none;
+  }
+  .santa svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+  @keyframes vuela { from { transform: translateX(-450px); } to { transform: translateX(110vw); } }
+  @keyframes bob { from { top: 12%; } to { top: 18%; } }
+  main { position: relative; z-index: 1; width: 100%; max-width: 640px; text-align: center; }
+  h1 { font-size: 2.2rem; margin-bottom: 4px; text-shadow: 0 3px 10px rgba(0,0,0,.4); }
+  .sub { opacity: .85; margin-bottom: 22px; }
+  .card {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(6px);
+    border-radius: 20px; padding: 24px 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+  }
+  .btn {
+    background: #1f8f4e; color: #fff; border: none; border-radius: 40px;
+    padding: 16px 38px; font-size: 1.3rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,.35); transition: transform .15s, filter .15s;
+  }
+  .btn:hover { transform: scale(1.06); filter: brightness(1.12); }
+  .btn:disabled { background: #777; cursor: not-allowed; transform: none; filter: none; }
+  .hidden { display: none; }
+  .big { font-size: 1.3rem; margin-bottom: 12px; }
+  .result {
+    font-size: 2.8rem; font-weight: 800; color: #ffd86b;
+    margin: 14px 0; min-height: 3.4rem; text-shadow: 0 3px 12px rgba(0,0,0,.5);
+  }
+  .pop { animation: pop .5s ease; }
+  @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+  .warn { font-size: .95rem; opacity: .9; margin-top: 8px; }
+
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+<div class="santa" aria-hidden="true">
+  <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+    <!-- riendas -->
+    <path d="M110 80 Q170 60 215 72 M110 84 Q200 80 320 62" stroke="#c9a14a" stroke-width="1.5" fill="none"/>
+    <!-- reno 1 -->
+    <g transform="translate(180,20)" fill="#3a2418" stroke="#3a2418" stroke-linecap="round">
+      <ellipse cx="40" cy="70" rx="26" ry="13" stroke="none"/>
+      <path d="M58 62 L74 42 L84 48 L68 72 Z" stroke="none"/>
+      <ellipse cx="86" cy="44" rx="10" ry="6" transform="rotate(20 86 44)" stroke="none"/>
+      <circle cx="96" cy="48" r="3.2" fill="#ff3b3b" stroke="none"/>
+      <path d="M82 38 L78 20 M78 27 L70 23 M86 38 L94 20 M92 26 L100 24" fill="none" stroke-width="2.5"/>
+      <path d="M22 78 L6 94 M30 80 L20 100 M52 78 L68 90 M46 80 L52 100" fill="none" stroke-width="4"/>
+      <path d="M16 66 L6 60" fill="none" stroke-width="4"/>
+    </g>
+    <!-- reno 2 -->
+    <g transform="translate(290,6)" fill="#3a2418" stroke="#3a2418" stroke-linecap="round">
+      <ellipse cx="40" cy="70" rx="26" ry="13" stroke="none"/>
+      <path d="M58 62 L74 42 L84 48 L68 72 Z" stroke="none"/>
+      <ellipse cx="86" cy="44" rx="10" ry="6" transform="rotate(20 86 44)" stroke="none"/>
+      <circle cx="96" cy="48" r="3.2" fill="#ff3b3b" stroke="none"/>
+      <path d="M82 38 L78 20 M78 27 L70 23 M86 38 L94 20 M92 26 L100 24" fill="none" stroke-width="2.5"/>
+      <path d="M22 80 L10 98 M30 80 L24 102 M52 80 L70 92 M46 80 L56 100" fill="none" stroke-width="4"/>
+      <path d="M16 66 L6 60" fill="none" stroke-width="4"/>
+    </g>
+    <!-- trineo -->
+    <path d="M10 92 Q10 118 40 120 L130 120 Q160 120 162 96 L150 96 Q146 108 130 108 L42 108 Q26 108 24 92 Z" fill="#9c1c24"/>
+    <path d="M4 134 L140 134 Q168 134 172 112" stroke="#e6bf5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M40 120 L40 134 M120 120 L120 134" stroke="#e6bf5c" stroke-width="3"/>
+    <!-- saco de regalos -->
+    <ellipse cx="45" cy="86" rx="20" ry="22" fill="#7a5230"/>
+    <path d="M36 66 Q45 58 54 66" stroke="#e6bf5c" stroke-width="3" fill="none"/>
+    <!-- Papá Noel -->
+    <ellipse cx="100" cy="94" rx="19" ry="20" fill="#d4202f"/>
+    <circle cx="100" cy="64" r="12" fill="#f2c9a4"/>
+    <path d="M89 66 Q100 92 111 66 Q100 74 89 66 Z" fill="#fff"/>
+    <path d="M87 60 Q98 30 118 50 Z" fill="#d4202f"/>
+    <rect x="87" y="56" width="26" height="6" rx="3" fill="#fff"/>
+    <circle cx="119" cy="50" r="5" fill="#fff"/>
+    <path d="M114 88 Q135 84 150 78" stroke="#d4202f" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<main>
+  <h1>🎄 Amigo secreto navideño 🎁</h1>
+
+  <section class="card">
+    <div id="before">
+      <div class="big">¿Listo para saber a quién le regalas?</div>
+      <button class="btn" id="start">Iniciar sorteo</button>
+    </div>
+
+    <div id="after" class="hidden">
+      <div class="big">Tú le regalas a…</div>
+      <div class="result" id="result"></div>
+      <p class="warn">🤫 Es un secreto.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  /* =====================================================================
+     ETIQUETAS DE LOS NOMBRES
+     ---------------------------------------------------------------------
+     Aquí van todos los nombres del sorteo. Para agregar o quitar a
+     alguien, solo edita esta lista (cada nombre entre comillas, con coma).
+     ===================================================================== */
+  const ETIQUETAS = [
+    "Cataleya",
+    "Rocio",
+    "Francklin",
+    "Yesica",
+    "Julisa",
+    "Dylam",
+    "Mamá",
+    "Thalia",
+    "Leo",
+    "Sonia",
+    "Hans",
+    "Ronaldo"
+  ];
+  /* ================== FIN DE LAS ETIQUETAS ================== */
+
+  const KEY_POOL   = "sorteo-navidad-restantes";
+  const KEY_RESULT = "sorteo-navidad-resultado";
+
+  const $ = id => document.getElementById(id);
+
+  function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+  function write(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+
+  // Lista de nombres que van quedando (se va reduciendo con cada sorteo)
+  let restantes = read(KEY_POOL) || [...ETIQUETAS];
+  // Si este dispositivo ya sorteó, aquí está su resultado
+  let resultado = read(KEY_RESULT);
+
+  function mostrarResultado(nombre, animar) {
+    $("before").classList.add("hidden");
+    $("after").classList.remove("hidden");
+    const r = $("result");
+    r.textContent = "🎁 " + nombre;
+    if (animar) { r.classList.remove("pop"); void r.offsetWidth; r.classList.add("pop"); }
+  }
+
+  $("start").onclick = () => {
+    // Una sola oportunidad por dispositivo
+    if (read(KEY_RESULT)) return;
+    if (restantes.length === 0) { alert("Ya no quedan nombres en el sorteo."); return; }
+
+    $("start").disabled = true;
+
+    // Elegir al azar y quitarlo de la lista inmediatamente
+    const i = Math.floor(Math.random() * restantes.length);
+    const elegido = restantes[i];
+    restantes.splice(i, 1);
+    write(KEY_POOL, restantes);
+    write(KEY_RESULT, elegido);
+
+    // Animación de sorteo
+    $("before").classList.add("hidden");
+    $("after").classList.remove("hidden");
+    const r = $("result");
+    let ticks = 0;
+    const timer = setInterval(() => {
+      r.textContent = ETIQUETAS[Math.floor(Math.random() * ETIQUETAS.length)];
+      if (++ticks >= 22) {
+        clearInterval(timer);
+        mostrarResultado(elegido, true);
+      }
+    }, 90);
+  };
+
+  // Estrellas
+  const stars = $("stars");
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 60 + "vh";
+    s.style.animationDelay = (-Math.random() * 3) + "s";
+    stars.appendChild(s);
+  }
+
+  // Nieve
+  const snow = $("snow");
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement("span");
+    f.textContent = "❄";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = (10 + Math.random() * 16) + "px";
+    f.style.animationDuration = (6 + Math.random() * 8) + "s";
+    f.style.animationDelay = (-Math.random() * 10) + "s";
+    snow.appendChild(f);
+  }
+
+  // Estado inicial
+  if (resultado) mostrarResultado(resultado, false);
+</script>
+</body>
+</html>
